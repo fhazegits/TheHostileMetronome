@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111413"><title>The Hostile Metronome</title><style>:root{color-scheme:dark;--bg:#111413;--panel:#1c211f;--line:#353d37;--text:#f3f1e8;--muted:#a5aba1;--lime:#d5fb63;--ink:#121712;--orange:#ff8b54;--halo:#222823;--chassis:#252c27;--edge:#414a41;--screen-edge:#394937;--screen:#101a12;--screen-label:#a3b89c;--screen-control:#17231b;--highlight:#e4ff9b;--active:#293723;--switch-edge:#69716a;--accent-edge:#8db343;--control:#151a16}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 60% 0,var(--halo) 0,transparent 55%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,system-ui,sans-serif;font-size:16px}button,input,select{font:inherit}button{cursor:pointer;transition:background .15s,border-color .15s,transform .1s}button:active{transform:translateY(1px)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}.shell{width:min(1180px,100%);margin:auto;padding:38px 32px 20px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.brand{display:flex;align-items:center;gap:18px}.mark{width:57px;height:57px;background:var(--lime);border-radius:8px;display:flex;align-items:center;justify-content:center;gap:4px;transform:rotate(-4deg)}.mark span{background:var(--ink);width:6px;height:28px;transform:skew(-14deg);border-radius:1px}.mark span:nth-child(2){height:17px}.mark span:nth-child(3){height:33px}.mark span:nth-child(4){height:12px}h1{font-size:clamp(23px,3vw,36px);line-height:.93;letter-spacing:-1.9px;margin:0;font-weight:950}.period{color:var(--lime)}header p{color:var(--muted);font-size:.9rem;margin:8px 0 0}.version,footer,.sectionHead>span,.displayTop,label[for=tempo],.secondary label{font-family:Consolas,monospace;font-size:.8rem;letter-spacing:.08em;color:var(--muted)}.version{border:1px solid var(--line);padding:7px 10px;border-radius:5px;white-space:nowrap}.instrument{background:linear-gradient(155deg,var(--chassis),var(--panel));border:1px solid var(--edge);border-radius:16px;padding:15px;box-shadow:0 18px 48px #0003}.display{position:relative;border-radius:9px;border:1px solid var(--screen-edge);background:var(--screen);padding:20px 25px 19px;box-shadow:inset 0 0 28px #0008;min-height:221px}.displayTop{display:flex;justify-content:space-between;color:var(--screen-label);font-weight:bold}.state{color:var(--lime)}.state.running{color:var(--orange)}.readouts{display:grid;grid-template-columns:1.8fr 1fr 1fr;align-items:end;gap:20px;margin:20px 0 12px}.readouts label{display:block;color:var(--screen-label);letter-spacing:.13em;font-size:.75rem;font-family:Consolas,monospace}.number{display:flex;align-items:baseline;gap:8px;color:var(--lime)}.number input{appearance:textfield;max-width:3.45ch;width:100%;border:0;background:transparent;padding:0;font-size:clamp(58px,9vw,105px);font-family:Consolas,monospace;font-weight:700;color:var(--lime);line-height:1.1;letter-spacing:-.11em}.number input::-webkit-inner-spin-button,.number input::-webkit-outer-spin-button{appearance:none}.number span{font-size:.85rem;font-weight:bold}.secondary{padding:0 0 9px 20px;border-left:1px solid var(--screen-edge)}.secondary select,.time{font-family:Consolas,monospace;font-size:clamp(25px,4vw,47px);font-weight:bold;line-height:1.2;color:var(--lime);padding:6px 0}.secondary select{background:transparent;border:0;width:100%;outline-offset:0}.secondary select option{background:var(--screen-control)}.displayNote{font-size:.84rem;color:var(--screen-label);margin-top:14px}.transport{display:flex;gap:8px;margin-top:14px}.transport button,.soft{border:1px solid var(--edge);border-radius:7px;color:var(--text);background:var(--chassis);padding:12px 16px;font-weight:700;font-size:.85rem;letter-spacing:.04em}.transport .square{font-size:1.45rem;width:56px;padding:0}.transport .primary{flex:1;background:var(--lime);color:var(--ink);border-color:var(--lime);font-size:.95rem;padding:15px}.primary:hover{background:var(--highlight)}.primary.stop{background:var(--orange);border-color:var(--orange)}.playIcon{margin-right:8px}.sectionHead{display:flex;align-items:baseline;justify-content:space-between;margin:28px 0 12px}h2{font-size:1.15rem;letter-spacing:-.025em;margin:0}.presets{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.presets button{border:1px solid var(--line);background:var(--panel);border-radius:8px;text-align:left;padding:13px 11px;color:var(--text);min-height:76px}.presets button strong,.presets button small{display:block}.presets button strong{font-size:.94rem;line-height:1.15}.presets button small{font-size:.77rem;color:var(--muted);margin-top:7px}.presets button.selected{border-color:var(--lime);background:var(--active);box-shadow:inset 0 -2px var(--lime);color:var(--lime)}.grid{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:12px;margin-top:18px}fieldset{min-width:0;margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}legend{padding:0 7px;color:var(--text);font-size:1rem;font-weight:750}.toggle{display:flex;justify-content:space-between;gap:10px;align-items:center;position:relative;font-size:.9rem;padding:8px 0;cursor:pointer}.toggle input{position:absolute;right:2px;opacity:0;width:36px;height:23px;cursor:pointer}.toggle i{width:39px;height:22px;border:1px solid var(--switch-edge);background:var(--line);border-radius:20px;display:block;flex-shrink:0;pointer-events:none}.toggle i:after{content:"";display:block;width:14px;height:14px;background:var(--muted);border-radius:50%;margin:3px;transition:transform .15s}.toggle input:checked+i{background:var(--active);border-color:var(--accent-edge)}.toggle input:checked+i:after{background:var(--lime);transform:translateX(17px)}.toggle input:focus-visible+i{outline:2px solid var(--lime);outline-offset:3px}.rangegroup{margin:12px 0}.rangegroup>label{font-size:.9rem;font-weight:600}.rangegroup>label span,.hint{color:var(--muted);font-size:.78rem;font-weight:400}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}.pair label{font-size:.75rem;color:var(--muted);display:grid;gap:4px}.pair input,fieldset select{width:100%;padding:8px;border:1px solid var(--edge);border-radius:5px;background:var(--control);color:var(--text);font-size:.9rem}.inline{display:grid;grid-template-columns:1fr minmax(85px,1fr);gap:8px;align-items:center;margin:10px 0;font-size:.9rem}.checks{display:grid;gap:8px;margin:12px 0}.checks label{display:flex;align-items:center;gap:7px;font-size:.87rem}.checks input{accent-color:var(--lime);width:16px;height:16px}.volume{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:.9rem;margin:14px 0 8px}.volume input{width:100%;accent-color:var(--lime);margin:9px 0}.diagnostic{margin-top:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border:1px solid var(--line);border-radius:9px;padding:15px 18px}.diagnostic p{margin:6px 0 0;color:var(--muted);font-size:.85rem}#trace{width:100%;padding:10px 0;max-height:300px;overflow:auto}#trace table{width:100%;border-collapse:collapse;font: .85rem Consolas,monospace}#trace td,#trace th{text-align:left;padding:7px 5px;border-bottom:1px solid var(--line)}.visual{display:flex;gap:6px;margin-top:10px}.visual[hidden],#trace[hidden]{display:none}.visual span{width:18px;height:7px;border-radius:2px;background:var(--screen-edge)}.visual span.now{background:var(--lime)}footer{display:flex;justify-content:space-between;gap:10px;margin-top:24px;font-size:.72rem}@media(max-width:850px){.presets{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr 1fr}.grid fieldset:last-child{grid-column:1/-1}}@media(max-width:560px){.shell{padding:22px 14px}.version{font-size:.65rem}.brand{gap:9px}.mark{width:43px;height:43px}.display{padding:15px 12px}.readouts{gap:8px;grid-template-columns:1.4fr 1fr 1fr}.secondary{padding-left:9px}.number input{font-size:56px}.secondary select,.time{font-size:23px}.transport .square{width:38px}.transport .soft{padding:10px;font-size:.73rem}.transport .primary{font-size:.77rem;padding:12px 6px}.presets{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.grid fieldset:last-child{grid-column:auto}footer{flex-direction:column}}
+.subdivision-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px}.subdivision-row label{color:var(--screen-label);font-family:Consolas,monospace;font-size:.75rem;letter-spacing:.1em}.subdivision-row select{border:1px solid var(--screen-edge);background:var(--screen-control);color:var(--lime);border-radius:6px;padding:8px 12px;font-weight:700;min-width:150px}.subdivision-row small{color:var(--screen-label);font-size:.78rem}:root[data-theme="amber"]{--bg:#16130f;--panel:#252019;--line:#493d2a;--text:#fff5db;--muted:#c2b39b;--lime:#ffca69;--ink:#201408;--orange:#ff865b;--halo:#352919;--chassis:#30271b;--edge:#675233;--screen-edge:#645024;--screen:#241c0e;--screen-label:#d2b987;--screen-control:#342711;--highlight:#ffe3a0;--active:#493516;--switch-edge:#81735f;--accent-edge:#bb8f43;--control:#201a12}:root[data-theme="ice"]{--bg:#10151a;--panel:#1b242d;--line:#354653;--text:#edf8ff;--muted:#a6b9c9;--lime:#70dcff;--ink:#071923;--orange:#ff9a69;--halo:#243642;--chassis:#273841;--edge:#486476;--screen-edge:#39566a;--screen:#101e2a;--screen-label:#a5c9de;--screen-control:#162b39;--highlight:#a9eeff;--active:#1b394a;--switch-edge:#6e8492;--accent-edge:#4e9fbb;--control:#141f28}:root[data-theme="infrared"]{--bg:#191112;--panel:#291c1e;--line:#513839;--text:#fff0ef;--muted:#c7a9aa;--lime:#ff7479;--ink:#240b0d;--orange:#ffd17b;--halo:#3a2326;--chassis:#362325;--edge:#70494d;--screen-edge:#63383d;--screen:#261214;--screen-label:#d7aaac;--screen-control:#361b20;--highlight:#ffabad;--active:#4f2429;--switch-edge:#8c7476;--accent-edge:#bd6269;--control:#241719}
+.header-controls{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.theme-picker{display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+.theme-picker select{background:var(--panel);border:0;color:var(--text);font-size:.85rem;max-width:150px}
+.theme-swatch{width:13px;height:13px;background:var(--lime);border-radius:3px;flex-shrink:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.favorite-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding:13px 16px;background:var(--panel);border:1px solid var(--line);border-radius:9px}
+.favorite-info h2{font-size:1rem}.favorite-info p{font-size:.83rem;color:var(--muted);margin:5px 0 0}
+.favorite-actions{display:flex;gap:8px;flex-wrap:wrap}.favorite-actions .soft{padding:10px 13px;font-size:.77rem}
+.favorite-actions #loadFavorite:not(:disabled){border-color:var(--accent-edge);color:var(--lime)}
+@media(max-width:560px){header{flex-wrap:wrap;gap:12px}.header-controls{flex-direction:row;align-items:center;justify-content:space-between;width:100%}.favorite-actions{width:100%}.favorite-actions button{flex:1}.favorite-bar{padding:12px}}
+</style></head>
+<body><main class="shell">
+<header><div class="brand"><div class="mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div><h1>THE HOSTILE<br>METRONOME<span class="period">.</span></h1><p>Trust your time. Not the click.</p></div></div><div class="header-controls"><span class="version">v0.04 / PROTOTYPE</span><label class="theme-picker" for="theme"><span class="theme-swatch" aria-hidden="true"></span><span class="sr-only">Color scheme</span><select id="theme"><option value="acid">Acid Green</option><option value="amber">Amber</option><option value="ice">Ice Blue</option><option value="infrared">Infrared</option></select></label></div></header>
+<section class="instrument"><div class="display"><div class="displayTop"><span id="state" class="state">STANDBY</span><span id="modeName">HOSTILE</span></div><div class="readouts"><div><label for="tempo">TEMPO</label><div class="number"><input id="tempo" type="number" min="30" max="300" value="100" inputmode="numeric" aria-label="Tempo in BPM"><span>BPM</span></div></div><div class="secondary"><label for="meter">METER</label><select id="meter"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>5/4</option><option>7/4</option><option>3/8</option><option>5/8</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option></select></div><div class="secondary"><label>ELAPSED</label><div id="elapsed" class="time">00:00</div></div></div><div class="subdivision-row"><label for="subdivision">CLICK VALUE</label><select id="subdivision"><optgroup label="Straight notes"><option value="1">Whole note (1/1)</option><option value="2">Half note (1/2)</option><option value="4" selected>Quarter note (1/4)</option><option value="8">Eighth note (1/8)</option><option value="16">16th note (1/16)</option><option value="32">32nd note (1/32)</option><option value="64">64th note (1/64)</option></optgroup><optgroup label="Triplets"><option value="1t">Whole note triplet (1/1T)</option><option value="2t">Half note triplet (1/2T)</option><option value="4t">Quarter note triplet (1/4T)</option><option value="8t">Eighth note triplet (1/8T)</option><option value="16t">16th note triplet (1/16T)</option><option value="32t">32nd note triplet (1/32T)</option><option value="64t">64th note triplet (1/64T)</option></optgroup></select><small id="noteRate"></small></div><div id="visual" class="visual" hidden aria-label="Beat position"></div><div id="displayNote" class="displayNote">Beat position hidden. Your time is your responsibility.</div></div>
+<div class="transport"><button id="minus" class="square" title="Decrease tempo">−</button><button id="plus" class="square" title="Increase tempo">+</button><button id="tap" class="soft">TAP TEMPO</button><button id="start" class="primary"><span class="playIcon">▶</span> START SESSION</button></div></section>
+<section class="settings"><div class="favorite-bar"><div class="favorite-info"><h2>Favorite setting</h2><p id="favoriteStatus" role="status" aria-live="polite">No favorite saved.</p></div><div class="favorite-actions"><button id="saveFavorite" class="soft">SAVE FAVORITE</button><button id="loadFavorite" class="soft" disabled>LOAD FAVORITE</button></div></div><div class="sectionHead"><h2>Choose your hostility</h2><span>PRESETS</span></div><div class="presets" id="presets"><button data-mode="friendly"><strong>Friendly</strong><small>Steady click</small></button><button data-mode="passive"><strong>Passive aggressive</strong><small>Missing beats</small></button><button data-mode="uncooperative"><strong>Uncooperative</strong><small>Longer silence</small></button><button data-mode="hostile" class="selected"><strong>Hostile</strong><small>Displaced clicks</small></button><button data-mode="malicious"><strong>Malicious</strong><small>Silence + shifts</small></button><button data-mode="unhinged"><strong>Unhinged</strong><small>Maximum chaos</small></button></div>
+<div class="grid">
+<fieldset><legend>Silence & re-entry</legend><label class="toggle"><span>Random silent gaps</span><input id="gaps" type="checkbox" checked><i></i></label><div class="rangegroup"><label>Audible interval <span>beats</span></label><div class="pair"><label>Min<input type="number" id="onMin" min="1" max="128" value="8"></label><label>Max<input type="number" id="onMax" min="1" max="128" value="20"></label></div></div><div class="rangegroup"><label>Silent interval <span>beats</span></label><div class="pair"><label>Min<input type="number" id="offMin" min="1" max="128" value="2"></label><label>Max<input type="number" id="offMax" min="1" max="128" value="8"></label></div></div><label class="toggle"><span>Arbitrary-beat re-entry</span><input id="reentry" type="checkbox" checked><i></i></label></fieldset>
+<fieldset><legend>Rhythmic displacement</legend><label class="toggle"><span>Random click displacement</span><input id="shifts" type="checkbox" checked><i></i></label><label class="hint">Allow these click placements:</label><div class="checks"><label><input type="checkbox" id="and" checked> Offbeat (&amp;)</label><label><input type="checkbox" id="and2" checked> &amp; of beat 2</label><label><input type="checkbox" id="e4" checked> e of beat 4*</label><label><input type="checkbox" id="backbeat" checked> Beats 2 &amp; 4*</label><label><input type="checkbox" id="triplet"> Last triplet</label><label><input type="checkbox" id="sixteenth"> Random sixteenth</label></div><label class="inline">Shift length (measures)<select id="shiftMax"><option value="1">1</option><option value="2" selected>1–2</option><option value="4">1–4</option></select></label><p class="hint">*Uses the last available beat in meters shorter than four beats.</p></fieldset>
+<fieldset><legend>Session & audio</legend><label class="inline">Duration<select id="duration"><option value="0">Continuous</option><option value="60">1 minute</option><option value="180" selected>3 minutes</option><option value="300">5 minutes</option><option value="600">10 minutes</option><option value="1800">30 minutes</option></select></label><label class="inline">Click sound<select id="sound"><option value="electronic">Electronic</option><option value="wood" selected>Woodblock</option><option value="cowbell">Cowbell</option><option value="rim">Rimshot</option></select></label><label class="volume">Volume <output id="volText">65%</output><input id="volume" type="range" min="0" max="100" value="65"></label><label class="toggle"><span>Downbeat accent</span><input id="accent" type="checkbox"><i></i></label><label class="toggle"><span>Show visual beat guide</span><input id="guide" type="checkbox"><i></i></label></fieldset>
+</div>
+</section>
+<section class="diagnostic"><div><h2>Session review</h2><p>After stopping, inspect what the metronome actually did.</p></div><button class="soft" id="review" disabled>SHOW LAST SESSION</button><div id="trace" hidden></div></section>
+<footer><span>HAZ3LTONE LABS · RHYTHM RESEARCH</span><span>Space to start / stop</span></footer>
+</main><script>(function(root){
+  const names={normal:"Selected note value",and:"Offbeat (&)",and2:"& of 2",e4:"e of last/4",backbeat:"Beats 2 & 4",triplet:"Last triplet",sixteenth:"Sixteenth offset"};
+  class HostileEngine {
+    constructor(config,random=Math.random){
+      this.c=config;this.random=random;this.i=0;this.phase='audible';this.remaining=config.gaps?this.int(config.onMin,config.onMax):Infinity;this.pattern='normal';this.patternMeasures=1;this.offset=.25;
+    }
+    int(a,b){return a+Math.floor(this.random()*(b-a+1))}
+    next(){
+      const c=this.c,i=this.i++,beat=i%c.beats,measure=Math.floor(i/c.beats);
+      let event=null,returned=false;
+      if(this.remaining===0){
+        if(this.phase==='audible'){
+          this.phase='silent';let n=this.int(c.offMin,c.offMax);
+          if(!c.reentry)n+=((c.beats-(i+n)%c.beats)%c.beats);
+          this.remaining=n;event='Silence begins ('+n+' beats)';
+        }else{
+          this.phase='audible';this.remaining=this.int(c.onMin,c.onMax);returned=true;event='Click returns on beat '+(beat+1);
+        }
+      }
+      if(beat===0&&i>0&&c.shifts&&c.patterns.length){
+        if(--this.patternMeasures===0){
+          this.pattern=this.pattern==='normal'?c.patterns[this.int(0,c.patterns.length-1)]:'normal';
+          this.patternMeasures=this.pattern==='normal'?this.int(1,2):this.int(1,c.shiftMax);
+          this.offset=this.int(1,3)/4;
+          if(this.phase==='audible')event=(event?event+'; ':'')+'Placement: '+names[this.pattern]+' ('+this.patternMeasures+' m.)';
+        }
+      }
+      let offset=null, offsets=[];
+      if(this.phase==='audible'){
+        if(this.pattern==='normal'){
+          // Integer grid: 192 ticks per whole note, 128 per whole-note triplet.
+          const ticksPerBeat=192/(c.denom||4), step=(c.triplet?128:192)/(c.subdivision||c.denom||4);
+          const first=i*ticksPerBeat, end=first+ticksPerBeat;
+          for(let tick=Math.ceil(first/step)*step;tick<end;tick+=step)offsets.push((tick-first)/ticksPerBeat);
+          if(returned&&offsets[0]!==0)offsets.unshift(0);
+        }
+        else if(returned)offset=0;
+        else if(this.pattern==='and')offset=.5;
+        else if(this.pattern==='and2'&&beat===Math.min(1,c.beats-1))offset=.5;
+        else if(this.pattern==='e4'&&beat===Math.min(3,c.beats-1))offset=.25;
+        else if(this.pattern==='backbeat'&&(beat===Math.min(1,c.beats-1)||beat===Math.min(3,c.beats-1)))offset=0;
+        else if(this.pattern==='triplet')offset=2/3;
+        else if(this.pattern==='sixteenth')offset=this.offset;
+      }
+      if(offset!==null)offsets=[offset];
+      this.remaining--;
+      return {i,beat,measure,phase:this.phase,pattern:this.pattern,offsets,offset:offsets[0]??null,event,accent:c.accent&&beat===0&&offsets[0]===0};
+    }
+  }
+  if(typeof module!=='undefined')module.exports=HostileEngine;else root.HostileEngine=HostileEngine;
+})(typeof window!=='undefined'?window:globalThis);
+</script><script>const $=id=>document.getElementById(id);
+const patterns=['and','and2','e4','backbeat','triplet','sixteenth'];
+const presets={
+ friendly:[false,16,32,1,2,false,false,[],1],
+ passive:[true,12,24,1,2,true,false,[],1],
+ uncooperative:[true,8,24,2,12,true,false,[],1],
+ hostile:[true,8,20,2,8,true,true,['and','and2','e4','backbeat'],2],
+ malicious:[true,4,16,2,16,true,true,['and','and2','e4','backbeat','triplet','sixteenth'],2],
+ unhinged:[true,2,12,3,24,true,true,patterns,4]
+};
+let mode='hostile',ctx,master,noise,timer,animation,running=false,startTime,nextTime,engine,session,records=[],clicks=0,lastSession=null,taps=[],sources=new Set(),pending=[];
+const inputs=[...document.querySelectorAll('input,select')].filter(el=>!['volume','guide','theme'].includes(el.id));
+function clamp(n,min,max){return Math.max(min,Math.min(max,n))}
+function num(id,a,b,fallback){const v=Number($(id).value);return clamp(Number.isFinite(v)&&$(id).value!==''?Math.round(v):fallback,a,b)}
+function getConfig(){
+ const [beats,denom]=$('meter').value.split('/').map(Number);
+ let onMin=num('onMin',1,128,8),onMax=num('onMax',1,128,20),offMin=num('offMin',1,128,2),offMax=num('offMax',1,128,8);
+ if(onMin>onMax)[onMin,onMax]=[onMax,onMin];if(offMin>offMax)[offMin,offMax]=[offMax,offMin];
+ Object.entries({onMin,onMax,offMin,offMax}).forEach(([k,v])=>$(k).value=v);
+ const bpm=num('tempo',30,300,100);$('tempo').value=bpm;
+ return {beats,denom,bpm,subdivision:parseInt($('subdivision').value,10),triplet:$('subdivision').value.endsWith('t'),gaps:$('gaps').checked,onMin,onMax,offMin,offMax,reentry:$('reentry').checked,shifts:$('shifts').checked,patterns:patterns.filter(p=>$(p).checked),shiftMax:+$('shiftMax').value,duration:+$('duration').value,sound:$('sound').value,accent:$('accent').checked};
+}
+function choose(name){
+ mode=name;let [g,onMin,onMax,offMin,offMax,re,s,ps,len]=presets[name];
+ $('gaps').checked=g;$('onMin').value=onMin;$('onMax').value=onMax;$('offMin').value=offMin;$('offMax').value=offMax;$('reentry').checked=re;$('shifts').checked=s;$('shiftMax').value=len;patterns.forEach(p=>$(p).checked=ps.includes(p));
+ document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('selected',b.dataset.mode===name);b.setAttribute('aria-pressed',b.dataset.mode===name)});$('modeName').textContent=name.toUpperCase();
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>choose(b.dataset.mode));
+const hostilityIds=['gaps','onMin','onMax','offMin','offMax','reentry','shifts','shiftMax',...patterns];
+hostilityIds.forEach(id=>$(id).addEventListener('change',()=>{mode='custom';$('modeName').textContent='CUSTOM';document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.remove('selected');b.setAttribute('aria-pressed','false')})}));
+function noteRate(){
+ const denom=+$('meter').value.split('/')[1], value=$('subdivision').value;
+ const sub=parseInt(value,10), triplet=value.endsWith('t'), bpm=num('tempo',30,300,100);
+ // Reduce the exact clicks-to-beats ratio, e.g. 3 clicks every 2 beats.
+ let n=sub*(triplet?3:1), d=denom*(triplet?2:1);
+ const gcd=(a,b)=>b?gcd(b,a%b):a, g=gcd(n,d);
+ n/=g; d/=g;
+ $('noteRate').textContent=n+' click'+(n===1?'':'s')+(d===1?' per beat':' every '+d+' beats')+' · '+(60000*d/(bpm*n)).toFixed(1)+' ms';
+}
+['tempo','meter','subdivision'].forEach(id=>$(id).addEventListener('input',noteRate));
+function setTempo(v){$('tempo').value=clamp(Math.round(v),30,300);noteRate()}
+$('minus').onclick=()=>setTempo(num('tempo',30,300,100)-1);$('plus').onclick=()=>setTempo(num('tempo',30,300,100)+1);
+$('tap').onclick=()=>{const t=performance.now();if(taps.length&&t-taps.at(-1)>2500)taps=[];taps.push(t);if(taps.length>6)taps.shift();if(taps.length>1)setTempo(60000*(taps.length-1)/(taps.at(-1)-taps[0]));};
+function volume(){const v=+$('volume').value/100;$('volText').value=Math.round(v*100)+'%';if(master)master.gain.setTargetAtTime(v*.55,ctx.currentTime,.012)}
+$('volume').oninput=volume;
+function setupAudio(){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.connect(ctx.destination);const len=Math.round(ctx.sampleRate*.07);noise=ctx.createBuffer(1,len,ctx.sampleRate);let d=noise.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;volume()}
+function attach(node,tail,t,duration){node.connect(tail);tail.connect(master);sources.add(node);node.onended=()=>{sources.delete(node);node.disconnect();tail.disconnect()};node.start(t);node.stop(t+duration)}
+function tone(t,f,d,type,amp,fall){let o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(fall)o.frequency.exponentialRampToValueAtTime(f*fall,t+d);g.gain.setValueAtTime(amp,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);attach(o,g,t,d)}
+function click(t,accent){
+ const maxDuration=Math.min(.055, .78*60/session.bpm*session.denom/session.subdivision*(session.triplet?2/3:1));
+ const length=d=>Math.min(d,maxDuration);
+ const a=accent?1:.68, f=accent?1.2:1;
+ if(session.sound==='electronic')tone(t,880*f,length(.055),'sine',a*.65);
+ else if(session.sound==='wood'){tone(t,570*f,length(.045),'sine',a*.65,.82);tone(t,980*f,length(.025),'triangle',a*.25,.7)}
+ else if(session.sound==='cowbell'){tone(t,540*f,length(.055),'square',a*.12);tone(t,845*f,length(.055),'square',a*.12)}
+ else{const n=ctx.createBufferSource(),g=ctx.createGain();n.buffer=noise;g.gain.setValueAtTime(a*.52,t);g.gain.exponentialRampToValueAtTime(.0001,t+length(.035));attach(n,g,t,length(.035));tone(t,360*f,length(.022),'triangle',a*.4,.6)}
+}
+function clock(sec){sec=Math.max(0,Math.floor(sec));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function scheduler(){
+ if(!running)return;
+ const beatSeconds=60/session.bpm;
+ while(nextTime<ctx.currentTime+.12){
+   const t=nextTime;
+   if(session.duration&&t>=startTime+session.duration)break;
+   const e=engine.next();
+   for(const offset of e.offsets){
+     const clickTime=t+offset*beatSeconds;
+     if((!session.duration||clickTime<startTime+session.duration)&&clickTime>=ctx.currentTime){
+       click(clickTime,e.accent&&offset===0);clicks++;
+     }
+   }
+   pending.push({t,e});nextTime=startTime+engine.i*beatSeconds;
+ }
+}
+function draw(){
+ if(!running)return;
+ const sec=ctx.currentTime-startTime;
+ if(session.duration&&sec>=session.duration){stop('COMPLETE');return}
+ $('elapsed').textContent=clock(sec);
+ while(pending.length&&pending[0].t<=ctx.currentTime){const x=pending.shift();if(x.e.event)records.push({i:x.e.i,measure:x.e.measure+1,beat:x.e.beat+1,event:x.e.event});}
+ if($('guide').checked&&sec>=0){const b=Math.floor(sec/(60/session.bpm))%session.beats;[...$('visual').children].forEach((el,i)=>el.classList.toggle('now',i===b))}
+ animation=requestAnimationFrame(draw);
+}
+function lock(b){$('saveFavorite').disabled=b;$('loadFavorite').disabled=b||!favorite;inputs.forEach(el=>el.disabled=b);['minus','plus','tap'].forEach(id=>$(id).disabled=b);document.querySelectorAll('[data-mode]').forEach(el=>el.disabled=b)}
+function guide(){$('visual').hidden=!$('guide').checked;$('displayNote').textContent=$('guide').checked?'Visual beat guide enabled.':'Beat position hidden. Your time is your responsibility.'}
+$('guide').onchange=guide;
+async function start(){
+ if(running)return;
+ try{if(!ctx)setupAudio();await ctx.resume();}catch(e){$('state').textContent='AUDIO UNAVAILABLE';return}
+ session=getConfig();engine=new HostileEngine(session);records=[{i:0,measure:1,beat:1,event:'Session starts — regular click'}];clicks=0;pending=[];startTime=ctx.currentTime+.1;nextTime=startTime;running=true;lock(true);
+ $('visual').replaceChildren(...Array.from({length:session.beats},()=>document.createElement('span')));guide();$('state').textContent='SESSION ACTIVE';$('state').classList.add('running');$('start').classList.add('stop');$('start').innerHTML='<span class="playIcon">■</span> STOP SESSION';$('review').disabled=true;$('trace').hidden=true;$('elapsed').textContent='00:00';
+ scheduler();timer=setInterval(scheduler,20);draw();
+}
+function stop(reason='STOPPED'){
+ if(!running)return;running=false;clearInterval(timer);cancelAnimationFrame(animation);const elapsed=Math.max(0,ctx.currentTime-startTime);for(const n of sources){try{n.stop()}catch{}}sources.clear();pending=[];lastSession={elapsed,records,clicks,config:session};
+ $('state').textContent=reason;$('state').classList.remove('running');$('start').classList.remove('stop');$('start').innerHTML='<span class="playIcon">▶</span> START SESSION';$('review').disabled=false;lock(false);[...$('visual').children].forEach(e=>e.classList.remove('now'));
+}
+$('start').onclick=()=>running?stop():start();
+$('review').onclick=()=>{if(!lastSession)return;const target=$('trace');if(!target.hidden){target.hidden=true;$('review').textContent='SHOW LAST SESSION';return}target.hidden=false;$('review').textContent='HIDE LAST SESSION';const s=lastSession;target.replaceChildren();const p=document.createElement('p');p.textContent=clock(s.elapsed)+' · '+s.config.bpm+' BPM · '+s.config.beats+'/'+s.config.denom+' · 1/'+s.config.subdivision+(s.config.triplet?'T':'')+' notes'+' · '+s.records.length+' recorded transitions';target.append(p);const table=document.createElement('table');table.innerHTML='<thead><tr><th>Measure</th><th>Beat</th><th>Event</th></tr></thead>';const tb=document.createElement('tbody');for(const e of s.records){const tr=document.createElement('tr');[e.measure,e.beat,e.event].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});tb.append(tr)}table.append(tb);target.append(table)};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!['INPUT','SELECT','BUTTON','TEXTAREA'].includes(e.target.tagName)){e.preventDefault();running?stop():start()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop('TAB HIDDEN')});
+
+// One favorite stores all the practice controls without changing the color preference.
+const THEME_KEY='hostile-metronome.theme.v1', FAVORITE_KEY='hostile-metronome.favorite.v1';
+const themes=['acid','amber','ice','infrared'];
+let favorite=null;
+function storageGet(key){try{return localStorage.getItem(key)}catch{return null}}
+function storageSet(key,value){try{localStorage.setItem(key,value);return true}catch{return false}}
+function applyTheme(value,persist=false){
+ const theme=themes.includes(value)?value:'acid';
+ document.documentElement.dataset.theme=theme;
+ $('theme').value=theme;
+ if(persist)storageSet(THEME_KEY,theme);
+}
+$('theme').onchange=()=>applyTheme($('theme').value,true);
+const favoriteControls=[...inputs,$('volume'),$('guide')];
+function readFavorite(){
+ try{
+  const saved=JSON.parse(storageGet(FAVORITE_KEY)||'null');
+  if(saved&&saved.version===1&&saved.values&&typeof saved.values==='object')return saved;
+ }catch{}
+ return null;
+}
+function captureFavorite(){
+ getConfig();noteRate();
+ return {version:1,mode,values:Object.fromEntries(favoriteControls.map(el=>[el.id,el.type==='checkbox'?el.checked:el.value]))};
+}
+function favoriteSummary(){
+ const v=favorite.values;
+ const sub=String(v.subdivision||'4'), note='1/'+parseInt(sub,10)+(sub.endsWith('t')?'T':'');
+ const name=String(favorite.mode||'custom').toUpperCase();
+ return v.tempo+' BPM · '+v.meter+' · '+note+' · '+name;
+}
+function favoriteStatus(prefix='',suffix=''){
+ $('loadFavorite').disabled=running||!favorite;
+ $('favoriteStatus').textContent=favorite?prefix+favoriteSummary()+suffix:'No favorite saved.';
+}
+function saveFavorite(){
+ if(running)return;
+ favorite=captureFavorite();
+ const persisted=storageSet(FAVORITE_KEY,JSON.stringify(favorite));
+ favoriteStatus('Saved: ',persisted?'':' (this tab only)');
+}
+function loadFavorite(){
+ if(running||!favorite)return;
+ for(const el of favoriteControls){
+  const value=favorite.values[el.id];
+  if(el.type==='checkbox'){if(typeof value==='boolean')el.checked=value}
+  else if(typeof value==='string'){
+   if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===value))continue;
+   el.value=value;
+  }
+ }
+ mode=Object.hasOwn(presets,favorite.mode)?favorite.mode:'custom';
+ document.querySelectorAll('[data-mode]').forEach(b=>{const selected=b.dataset.mode===mode;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected))});
+ $('modeName').textContent=mode.toUpperCase();
+ getConfig();volume();guide();noteRate();favoriteStatus('Loaded: ');
+}
+$('saveFavorite').onclick=saveFavorite;
+$('loadFavorite').onclick=loadFavorite;
+choose('hostile');guide();volume();noteRate();
+applyTheme(storageGet(THEME_KEY));
+favorite=readFavorite();favoriteStatus();
+
+</script></body></html>
+
